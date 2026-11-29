@@ -3,6 +3,7 @@ package rs.taptap.sdk
 import com.connectrpc.Code
 import com.connectrpc.ResponseMessage
 import java.util.UUID
+import taptap.common.v1.Error
 
 /**
  * Returns the Connect code on a Failure, or null on Success. Useful
@@ -11,6 +12,15 @@ import java.util.UUID
 public fun ResponseMessage<*>.code(): Code? = when (this) {
     is ResponseMessage.Success -> null
     is ResponseMessage.Failure -> cause.code
+}
+
+/**
+ * Unpacks the structured [Error.ErrorInfo] detail attached to a Failure,
+ * or null on Success or when no ErrorInfo detail is present.
+ */
+public fun ResponseMessage<*>.errorInfo(): Error.ErrorInfo? = when (this) {
+    is ResponseMessage.Success -> null
+    is ResponseMessage.Failure -> cause.unpackedDetails(Error.ErrorInfo::class).firstOrNull()
 }
 
 public fun ResponseMessage<*>.isNotFound(): Boolean = code() == Code.NOT_FOUND
