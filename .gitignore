@@ -1,8 +1,8 @@
 # Build outputs
-build/
-.gradle/
-.kotlin/
-out/
+/build/
+/.gradle/
+/.kotlin/
+/out/
 *.class
 
 # IDE
